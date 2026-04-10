@@ -132,6 +132,29 @@
 		border: 1px solid rgba(100 130 255 / 0.3);
 	}
 
+	:global(.profile-image-wrap) {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		margin-bottom: 24px;
+		border-radius: 12px;
+		overflow: hidden;
+		border: 1px solid rgba(255 255 255 / 0.15);
+		background: #000;
+	}
+
+	:global(.profile-image) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 20%;
+		opacity: 0.92;
+		transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+	}
+
+	:global(.profile-image-wrap:hover .profile-image) {
+		transform: scale(1.05);
+	}
+
 	:global(.skill-group) {
 		margin-bottom: 20px;
 	}
@@ -216,6 +239,39 @@
 
 	:global(.contact-panel a:hover) {
 		text-decoration: underline;
+	}
+
+	:global(.links-row) {
+		display: flex;
+		gap: 10px;
+		margin-top: 24px;
+	}
+
+	:global(.link-btn) {
+		flex: 1;
+		text-align: center;
+		padding: 10px;
+		border-radius: 8px;
+		font-size: 13px;
+		font-weight: 600;
+		text-decoration: none;
+		transition: all 0.2s;
+	}
+
+	:global(.link-btn.primary) {
+		background: #5064ff;
+		color: #fff;
+	}
+
+	:global(.link-btn.secondary) {
+		background: rgba(255 255 255 / 0.1);
+		color: #fff;
+		border: 1px solid rgba(255 255 255 / 0.1);
+	}
+
+	:global(.link-btn:hover) {
+		transform: translateY(-2px);
+		filter: brightness(1.1);
 	}
 
 	:global(.available-badge) {

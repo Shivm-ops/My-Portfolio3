@@ -10,6 +10,7 @@ export interface ResumeAbout {
 	name: string;
 	role: string;
 	bio: string;
+	image?: string;
 	facts: string[];
 	links: ResumeLink[];
 }
@@ -62,6 +63,7 @@ export const resume: ResumeData = {
 		name: 'Shivam Patil',
 		role: 'DevOps Engineer',
 		bio: 'I specialize in automating infrastructure, optimizing CI/CD pipelines, and ensuring high availability and scalability of modern cloud applications. Passionate about bridging the gap between development and operations through automation and best practices.',
+		image: '/profile.jpg',
 		facts: ['DevOps Enthusiast', 'Infrastructure as Code', 'CI/CD Implementation', 'Automation Focused'],
 		links: [
 			{ label: 'GitHub', url: 'https://github.com/shivam-patil', type: 'primary' },

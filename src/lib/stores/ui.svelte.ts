@@ -48,15 +48,20 @@ function buildPanelContent(key: SceneObjectKey): PanelContent {
 		}
 
 		case 'frame': {
-			const { name, role, bio, facts } = resume.about;
+			const { name, bio, facts, links, image } = resume.about;
 			return {
 				title: 'About Me',
 				html: `
 					<div class="about-panel">
-						<h2>${name}</h2>
-						<p class="role">${role}</p>
+						${image ? `<div class="profile-image-wrap"><img src="${image}" alt="${name}" class="profile-image"/></div>` : ''}
 						<p>${bio}</p>
-						<ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+						<div class="skill-group">
+							<h3>Personal Facts</h3>
+							<ul>${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+						</div>
+						<div class="links-row">
+							${links.map((l) => `<a href="${l.url}" class="link-btn ${l.type}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+						</div>
 					</div>`
 			};
 		}
