@@ -53,6 +53,7 @@ function buildPanelContent(key: SceneObjectKey): PanelContent {
 				title: 'About Me',
 				html: `
 					<div class="about-panel">
+						<h1 class="photo-text-mask">${name}</h1>
 						${image ? `<div class="profile-image-wrap"><img src="${image}" alt="${name}" class="profile-image"/></div>` : ''}
 						<p>${bio}</p>
 						<div class="skill-group">

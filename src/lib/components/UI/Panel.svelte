@@ -155,6 +155,21 @@
 		transform: scale(1.05);
 	}
 
+	:global(.photo-text-mask) {
+		font-size: 42px;
+		font-weight: 900;
+		margin: 0 0 10px;
+		background: url('/profile.jpg') no-repeat center;
+		background-size: cover;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		text-fill-color: transparent;
+		text-transform: uppercase;
+		line-height: 1.1;
+		filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+	}
+
 	:global(.skill-group) {
 		margin-bottom: 20px;
 	}
