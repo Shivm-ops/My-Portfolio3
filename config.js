@@ -1,11 +1,11 @@
 window.portfolioData = {
   about: {
-    name:  "Alex Morgan",
-    role:  "Full-Stack & Creative Developer",
-    bio:   "I build fast, accessible, and visually rich web applications. Passionate about bridging design and engineering — from pixel-perfect interfaces to robust backend systems.",
-    facts: ["5+ years experience", "20+ shipped products", "Open-source contributor", "Coffee-driven ☕"],
+    name:  "Shivam Patil",
+    role:  "DevOps Engineer",
+    bio:   "I specialize in automating infrastructure, optimizing CI/CD pipelines, and ensuring high availability and scalability of modern cloud applications. Passionate about bridging the gap between development and operations through automation and best practices.",
+    facts: ["DevOps Enthusiast", "Infrastructure as Code", "CI/CD Implementation", "Automation Focused"],
     links: [
-      { label: "GitHub",     url: "https://github.com", type: "primary"   },
+      { label: "GitHub",     url: "https://github.com/shivam-patil", type: "primary"   },
       { label: "Portfolio",  url: "#",                  type: "secondary"  },
       { label: "Resume PDF", url: "#",                  type: "secondary"  },
     ],
@@ -13,39 +13,40 @@ window.portfolioData = {
 
   projects: [
     {
-      name: "NovaDash",
-      desc: "Real-time analytics dashboard with WebSocket streaming, D3 charts, and drag-and-drop layout builder.",
-      tech: ["React", "Node.js", "WebSocket", "D3"],
+      name: "AutoDeploy Cloud",
+      desc: "An automated multi-cloud deployment engine using Terraform and Jenkins with real-time monitoring.",
+      tech: ["Docker", "Terraform", "Jenkins", "AWS"],
     },
     {
-      name: "ArcAPI",
-      desc: "Type-safe REST & GraphQL gateway with auto-generated docs, rate-limiting, and OAuth2.",
-      tech: ["TypeScript", "GraphQL", "PostgreSQL", "Redis"],
+      name: "KubeMonitor",
+      desc: "Robust Kubernetes cluster monitoring setup using Prometheus and Grafana with automated alerting.",
+      tech: ["Kubernetes", "Prometheus", "Grafana", "Linux"],
     },
     {
-      name: "ShiftCMS",
-      desc: "Headless CMS with live preview, multi-locale support, and a visual block editor.",
-      tech: ["Next.js", "Prisma", "tRPC", "S3"],
+      name: "SecurityArmor",
+      desc: "DevSecOps pipeline integration with automated vulnerability scanning and compliance checks.",
+      tech: ["Python", "SonarQube", "OWASP ZAP", "Ansible"],
     },
     {
-      name: "LumaUI",
-      desc: "Accessible component library (WCAG 2.1 AA) with zero-runtime CSS and Storybook docs.",
-      tech: ["React", "Radix UI", "Vanilla Extract"],
+      name: "MetricStream",
+      desc: "Log aggregation and analysis dashboard built with ELK stack for high-throughput microservices.",
+      tech: ["Elasticsearch", "Logstash", "Kibana", "Bash"],
     },
   ],
 
   skills: {
-    frontend: ["React / Next.js", "TypeScript", "Three.js / WebGL", "Tailwind CSS", "Framer Motion", "Vite"],
-    backend:  ["Node.js / Bun", "PostgreSQL", "Redis", "GraphQL", "Prisma", "Docker"],
-    tools:    ["Git / GitHub", "Figma", "Vercel / AWS", "Playwright", "Storybook", "CI/CD"],
+    frontend: ["Bash Scripting", "Python", "Infrastructure as Code", "Linux Administration", "Version Control (Git)", "Networking"],
+    backend:  ["Docker", "Kubernetes", "AWS / Azure", "CI/CD Pipelines", "Terraform / Ansible", "Monitoring (Prometheus)"],
+    tools:    ["Jenkins / GitHub Actions", "Nginx", "MongoDB / PostgreSQL", "Security Auditing", "Shell Scripting", "Configuration Management"],
   },
 
   contact: {
-    email:     "alex@example.dev",
-    github:    "github.com/alexmorgan",
-    linkedin:  "linkedin.com/in/alexmorgan",
-    twitter:   "@alexmorgan_dev",
-    location:  "San Francisco, CA",
+    email:     "shivampatil2309@gmail.com",
+    mobile:    "7499404640",
+    github:    "github.com/shivam-patil",
+    linkedin:  "linkedin.com/in/shivam-patil",
+    twitter:   "@shivam_devops",
+    location:  "India",
     available: true,
   },
 };

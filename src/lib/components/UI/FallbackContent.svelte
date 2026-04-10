@@ -100,6 +100,30 @@
 			</div>
 		</section>
 
+		<!-- ── Monitoring ────────────────────────────────────────── -->
+		<section id="monitoring" aria-labelledby="monitoring-heading">
+			<h2 id="monitoring-heading">{resume.observability.title}</h2>
+			<p>{resume.observability.desc}</p>
+			<div class="skill-grid">
+				<article>
+					<h3>Platforms</h3>
+					<ul>
+						{#each resume.observability.tools as tool}
+							<li>{tool}</li>
+						{/each}
+					</ul>
+				</article>
+				<article>
+					<h3>Key Focus</h3>
+					<ul>
+						{#each resume.observability.metrics as metric}
+							<li>{metric}</li>
+						{/each}
+					</ul>
+				</article>
+			</div>
+		</section>
+
 		<!-- ── Contact ────────────────────────────────────────────── -->
 		<section id="contact" aria-labelledby="contact-heading">
 			<h2 id="contact-heading">Contact</h2>

@@ -54,7 +54,7 @@
 				['💻', 'Laptop',     'Projects & work'],
 				['📚', 'Bookshelf',  'Skills & technologies'],
 				['🖼️', 'Wall Frame', 'About me'],
-				['👨‍💻', 'Developer',  'Contact info'],
+				['👨‍💻', 'Shivam Patil',  'Contact info'],
 				['💡', 'Desk Lamp',  'Click to toggle the lamp on / off'],
 			] as [icon, key, val]}
 				<div class="help-row">
@@ -71,7 +71,7 @@
 
 		<p class="help-tip">
 			Room lighting changes with the real time of day.
-			The developer goes to bed at 11&nbsp;PM and returns to the desk at&nbsp;7&nbsp;AM.
+			Shivam Patil goes to bed at 1&nbsp;AM and returns to the desk at&nbsp;7&nbsp;AM.
 		</p>
 
 		<button class="help-close" onclick={closeHelp} aria-label="Close help">✕</button>

@@ -15,7 +15,7 @@
 		jobTitle: resume.about.role,
 		description: resume.about.bio,
 		email: `mailto:${resume.contact.email}`,
-		url: 'https://alexmorgan.dev',
+		url: 'https://shivampatil.dev',
 		sameAs: [
 			`https://${resume.contact.github}`,
 			`https://${resume.contact.linkedin}`
@@ -42,7 +42,7 @@
 		inLanguage: 'en'
 	});
 
-	const SITE_URL = 'https://alexmorgan.dev';
+	const SITE_URL = 'https://shivampatil.dev';
 	const OG_IMAGE = `${SITE_URL}/og-image.png`;
 </script>
 

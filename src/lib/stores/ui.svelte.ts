@@ -62,19 +62,47 @@ function buildPanelContent(key: SceneObjectKey): PanelContent {
 		}
 
 		case 'character': {
-			const { email, github, linkedin, twitter, location, available } = resume.contact;
+			const { email, mobile, github, linkedin, twitter, location, available } = resume.contact;
 			return {
 				title: 'Contact',
 				html: `
 					<div class="contact-panel">
-						${available ? '<p class="available-badge">Open to opportunities</p>' : ''}
+						${available ? '<p class="available-badge">Available for work</p>' : ''}
 						<ul>
 							<li><strong>Email</strong> <a href="mailto:${email}">${email}</a></li>
+							<li><strong>Mobile</strong> <a href="tel:${mobile}">${mobile}</a></li>
 							<li><strong>GitHub</strong> <a href="https://${github}" target="_blank" rel="noopener">${github}</a></li>
 							<li><strong>LinkedIn</strong> <a href="https://${linkedin}" target="_blank" rel="noopener">${linkedin}</a></li>
 							<li><strong>Twitter</strong> ${twitter}</li>
 							<li><strong>Location</strong> ${location}</li>
 						</ul>
+					</div>`
+			};
+		}
+
+		case 'clock': {
+			const { title, desc, tools, metrics } = resume.observability;
+			const h = new Date().getHours();
+			const m = new Date().getMinutes();
+			const timeStr = `${h % 12 || 12}:${m < 10 ? '0' : ''}${m} ${h >= 12 ? 'PM' : 'AM'}`;
+			
+			const section = (label: string, items: string[]) => `
+				<div class="skill-group">
+					<h3>${label}</h3>
+					<ul>${items.map((s) => `<li>${s}</li>`).join('')}</ul>
+				</div>`;
+				
+			return {
+				title: title,
+				html: `
+					<div class="about-panel">
+						<div class="contact-panel" style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+							<p class="available-badge">System Time: ${timeStr}</p>
+							<p style="font-size: 13px; opacity: 0.7;">Clock is synced to ${Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
+						</div>
+						<p>${desc}</p>
+						${section('Monitoring Tools', tools)}
+						${section('Logging & Metrics', metrics)}
 					</div>`
 			};
 		}

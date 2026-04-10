@@ -345,7 +345,7 @@
 			const led = new THREE.Mesh(new THREE.CircleGeometry(0.008, 8), emMat(0x00ff88, 0x00ff88, 3));
 			led.position.set(0.44, 0.032, 0.32); laptopGroup.add(led);
 		}
-		laptopGroup.position.set(-0.3, 1.135, -6.52); laptopGroup.rotation.y = Math.PI * 0.06; laptopGroup.scale.set(0.88, 0.88, 0.88); scene.add(laptopGroup);
+		laptopGroup.position.set(-0.35, 1.135, -6.52); laptopGroup.rotation.y = Math.PI * 0.06; laptopGroup.scale.set(1.15, 1.15, 1.15); scene.add(laptopGroup);
 
 		/* ═══════════════════════════════════════════════════════════
 		   BOOKSHELF → Skills
@@ -685,8 +685,10 @@
 		const DESK_POS = new THREE.Vector3(1.6, 0, -2.2), DESK_ROT_Y = -Math.PI * 0.18;
 		const BED_ENTRY = new THREE.Vector3(BED_X + 0.95, 0, BED_Z + 0.55), BED_ROT_Y = Math.PI * 0.55;
 		{
-			const h = new Date().getHours();
-			if (h >= 23 || h < 7) { charState = 'sleeping'; characterGroup.visible = false; bedBodyLump.visible = true; }
+			// Force awake for visibility
+			charState = 'sitting';
+			characterGroup.visible = true;
+			bedBodyLump.visible = false;
 		}
 
 		function startGoingToBed() {
@@ -798,7 +800,8 @@
 			{ key: 'laptop', mesh: laptopGroup, icon: '💻', text: 'Projects', offset: new THREE.Vector3(0, 0.7, 0) },
 			{ key: 'bookshelf', mesh: bookshelfGroup, icon: '📚', text: 'Skills', offset: new THREE.Vector3(0, 2.3, 0) },
 			{ key: 'frame', mesh: wallFrameGroup, icon: '🖼️', text: 'About Me', offset: new THREE.Vector3(0, 1.0, 0) },
-			{ key: 'character', mesh: characterGroup, icon: '🛏️', text: 'Contact', offset: new THREE.Vector3(0, 2.0, 0), getMesh: () => charState === 'sleeping' ? bedBodyLump : characterGroup },
+			{ key: 'character', mesh: characterGroup, icon: '👨‍💻', text: 'Shivam Patil', offset: new THREE.Vector3(0, 2.0, 0), getMesh: () => charState === 'sleeping' ? bedBodyLump : characterGroup },
+			{ key: 'clock', mesh: clockGroup, icon: '🕒', text: 'Monitoring & Time', offset: new THREE.Vector3(0, 0.5, 0) },
 		];
 		labelDefs.forEach(def => {
 			const div = document.createElement('div');
@@ -823,6 +826,7 @@
 			getMesh: () => charState === 'sleeping' ? bedBodyLump : characterGroup,
 			getCamPos: () => charState === 'sleeping' ? new THREE.Vector3(-2.5, 2.0, -5.0) : new THREE.Vector3(-0.2, 2.0, 0.8),
 			getCamTarget: () => charState === 'sleeping' ? new THREE.Vector3(-3.5, 0.5, -7.1) : new THREE.Vector3(1.6, 0.8, -2.2) },
+			{ mesh: clockGroup, key: 'clock', camPos: new THREE.Vector3(0.8, 4.4, -5.5), camTarget: new THREE.Vector3(0.8, 4.4, -8.5) },
 		];
 
 		const bedBodyMeshes = new Set<THREE.Object3D>();
@@ -926,8 +930,9 @@
 			hourPivot.rotation.z = -((h + m / 60) / 12) * Math.PI * 2;
 			updateWallFrameTime(now); updateRoomLighting(now);
 			const h24 = now.getHours() + now.getMinutes() / 60;
-			if (h24 >= 23 && charState === 'sitting') startGoingToBed();
-			if (h24 >= 7 && h24 < 23 && charState === 'sleeping') startWakingUp();
+			// Sleep logic disabled temporarily
+			// if (h24 >= 1 && h24 < 7 && charState === 'sitting') startGoingToBed();
+			// if ((h24 >= 7 || h24 < 1) && charState === 'sleeping') startWakingUp();
 		}
 
 		/* ═══════════════════════════════════════════════════════════

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Portfolio Room</title>
+  <title>Shivam Patil | DevOps Engineer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -112,7 +112,7 @@
       <div class="help-row">
         <div class="help-icon">👨‍💻</div>
         <div class="help-row-text">
-          <span class="help-key">Developer</span>
+          <span class="help-key">Shivam Patil</span>
           <span class="help-val">Contact info</span>
         </div>
       </div>
@@ -1565,7 +1565,7 @@
     // Initialise from current time (page may load at night)
     {
       const h = (window.simTime ?? new Date()).getHours();
-      if (h >= 23 || h < 7) {
+      if (h >= 1 || h < 7) {
         charState = 'sleeping';
         characterGroup.visible = false;
         bedBodyLump.visible = true;
@@ -1743,8 +1743,8 @@
 
       // Developer schedule: bed at 11 PM, back at desk at 7 AM
       const h24 = now.getHours() + now.getMinutes() / 60;
-      if (h24 >= 23 && charState === 'sitting') startGoingToBed();
-      if (h24 >= 7 && h24 < 23 && charState === 'sleeping') startWakingUp();
+      if (h24 >= 1 && h24 < 7 && charState === 'sitting') startGoingToBed();
+      if ((h24 >= 7 || h24 < 1) && charState === 'sleeping') startWakingUp();
     }
 
     function updateRoomLighting(now) {
@@ -1993,7 +1993,7 @@
       { key: 'bookshelf', mesh: bookshelfGroup, icon: '📚', text: 'Skills', worldOffset: new THREE.Vector3(0, 2.3, 0) },
       { key: 'frame', mesh: wallFrameGroup, icon: '🖼️', text: 'About Me', worldOffset: new THREE.Vector3(0, 1.0, 0) },
       {
-        key: 'character', mesh: characterGroup, icon: '🛏️', text: 'Contact', worldOffset: new THREE.Vector3(0, 2.0, 0),
+        key: 'character', mesh: characterGroup, icon: '👨‍💻', text: 'Shivam Patil', worldOffset: new THREE.Vector3(0, 2.0, 0),
         getMesh() { return charState === 'sleeping' ? bedBodyLump : characterGroup; }
       },
     ];
@@ -2255,13 +2255,14 @@
     function buildContactHTML() {
       const c = portfolioData.contact;
       return `
-    <div class="panel-category">👨‍💻 Interactive Object · Developer</div>
+    <div class="panel-category">👨‍💻 Interactive Object · Shivam Patil</div>
     <div class="panel-title">Contact</div>
     <div class="panel-divider"></div>
     ${c.available ? `<div class="tag" style="display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1rem">
       <span style="width:7px;height:7px;border-radius:50%;background:#5af778;display:inline-block;box-shadow:0 0 6px #5af778"></span>
       Available for work</div>`: ''}
     ${[['✉️', 'Email', c.email, `mailto:${c.email}`],
+        ['📱', 'Mobile', c.mobile, `tel:${c.mobile}`],
         ['🐙', 'GitHub', c.github, `https://${c.github}`],
         ['💼', 'LinkedIn', c.linkedin, `https://${c.linkedin}`],
         ['🐦', 'Twitter', c.twitter, null],
